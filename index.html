@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>SK DIGITAL LIBRARY – Le savoir à portée de main</title>
+<meta name="description" content="Bibliothèque numérique gratuite et Premium : livres PDF, cours, romans, documents scientifiques et livres audio. Cherchez, lisez et partagez.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0a1f52">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="assets/icon-192.png">
+<link rel="apple-touch-icon" href="assets/icon-192.png">
+<link rel="canonical" href="https://alyegeraskjacob-alt.github.io/sk-digital-library/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="SK DIGITAL LIBRARY">
+<meta property="og:title" content="SK DIGITAL LIBRARY – Le savoir à portée de main">
+<meta property="og:description" content="Livres PDF, cours, romans, documents scientifiques et livres audio. Gratuit et Premium.">
+<meta property="og:image" content="https://alyegeraskjacob-alt.github.io/sk-digital-library/assets/og-image.png">
+<meta property="og:url" content="https://alyegeraskjacob-alt.github.io/sk-digital-library/">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"SK DIGITAL LIBRARY","alternateName":"Le savoir à portée de main","url":"https://alyegeraskjacob-alt.github.io/sk-digital-library/","inLanguage":"fr","potentialAction":{"@type":"SearchAction","target":"https://alyegeraskjacob-alt.github.io/sk-digital-library/?q={search_term_string}","query-input":"required name=search_term_string"}}</script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700&family=Manrope:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+<div id="banner" class="banner" role="status" hidden></div>
+
+<header class="bar">
+ <div class="bar-in">
+  <button class="ib m-only" id="menuBtn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="drawer"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h12M4 17h16"/></svg></button>
+  <a class="brand" href="./" aria-label="SK DIGITAL LIBRARY, accueil"><svg class="mark" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="9" fill="#0a1f52"/><path d="M20 12c-3-2-7-2.5-10-2.5v17c3 0 7 .5 10 2.5 3-2 7-2.5 10-2.5v-17c-3 0-7 .5-10 2.5zM20 12v17" fill="none" stroke="#e3b441" stroke-width="2.2" stroke-linejoin="round"/></svg><span class="bn"><b>SK DIGITAL LIBRARY</b><small>Le savoir à portée de main</small></span></a>
+  <form class="sbox" role="search" id="searchForm"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" type="search" placeholder="Rechercher dans la bibliothèque…" aria-label="Rechercher dans la bibliothèque" autocomplete="off"></form>
+  <div class="acts">
+   <button class="pill d-only" id="storeBtn" type="button"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9l1.5-5h13L20 9M4 9v10h16V9M4 9h16M9 19v-5h6v5"/></svg>Premium</button>
+   <button class="ib m-only" id="bellBtn" type="button" aria-label="Nouveautés"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 17v-6a6 6 0 0 1 12 0v6l1.5 2h-15zM10 21h4"/></svg></button>
+   <button class="ib ring" id="authBtn" type="button" aria-label="Connexion"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></button>
+  </div>
+ </div>
+</header>
+
+<div class="catbar"><div class="wrap"><div class="chips" id="chips" role="group" aria-label="Filtrer par catégorie"></div></div></div>
+
+<main>
+<section class="coll" id="catalogue">
+ <div class="wrap">
+  <div class="vtabs d-only" role="group" aria-label="Affichage">
+   <button type="button" data-view="discover">Découvrir</button>
+   <button type="button" data-view="library">Ma bibliothèque</button>
+   <button type="button" data-view="favs">Favoris</button>
+  </div>
+  <div class="activity" id="activity" hidden>
+   <div class="acard"><b id="aRead">0</b><span>livres lus</span></div>
+   <div class="acard"><b id="aFav">0</b><span>favoris</span></div>
+  </div>
+  <div class="head">
+   <h1 id="viewTitle">Catalogue</h1>
+   <div class="vt"><button class="ib" id="vGrid" type="button" aria-label="Affichage en grille" aria-pressed="true"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="7" height="7"/><rect x="13" y="4" width="7" height="7"/><rect x="4" y="13" width="7" height="7"/><rect x="13" y="13" width="7" height="7"/></svg></button><button class="ib" id="vList" type="button" aria-label="Affichage en liste" aria-pressed="false"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/></svg></button></div>
+  </div>
+  <div class="subpills" id="subs"></div>
+  <div class="allbar"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6C10 4.5 7 4 4 4v14c3 0 6 .5 8 2 2-1.5 5-2 8-2V4c-3 0-6 .5-8 2zM12 6v14"/></svg><div><b id="allTitle">Tous les livres</b><small id="count"></small></div><button class="lnk" id="delShelf" type="button" hidden>Supprimer l’étagère</button></div>
+  <div id="grid" class="lib" aria-live="polite"></div>
+ </div>
+</section>
+
+<div id="more">
+<section id="etapes">
+ <div class="wrap">
+  <h2>Comment ça marche</h2>
+  <ol class="steps">
+   <li><b>Créez un compte gratuit</b><span>Une adresse e-mail suffit.</span></li>
+   <li><b>Cherchez et lisez</b><span>Parcourez le catalogue, lisez en ligne ou écoutez les livres audio.</span></li>
+   <li><b>Passez à Premium si vous le souhaitez</b><span>Pour accéder aux contenus réservés aux abonnés.</span></li>
+  </ol>
+ </div>
+</section>
+
+<section class="alt" id="offres">
+ <div class="wrap">
+  <h2>Gratuit ou Premium</h2>
+  <p class="lead">Commencez gratuitement. Passez à Premium quand vous voulez, sans renouvellement automatique.</p>
+  <div class="plans">
+   <div class="plan"><h3>Gratuit</h3><ul><li>Accès aux livres gratuits</li><li>Recherche documentaire</li><li>Lecture en ligne</li><li>Favoris</li><li>Nouveautés gratuites</li></ul></div>
+   <div class="plan prem"><h3>Premium</h3><ul><li>Contenus supplémentaires sous licence</li><li>Services de lecture avancés</li><li>Fonctionnalités supplémentaires</li><li>Publications exclusives</li></ul><p><button class="btn" id="goPremium" type="button">Passer à Premium</button></p></div>
+  </div>
+ </div>
+</section>
+
+<section id="espaces">
+ <div class="wrap">
+  <h2>Un espace pour chacun</h2>
+  <div class="cols">
+   <div><h3>Lecteurs</h3><p>Profil, historique de lecture, favoris, commentaires, marque-pages et suivi de progression.</p></div>
+   <div><h3>Auteurs</h3><p>Profil, soumission des ouvrages, présentation des publications et suivi des consultations.</p></div>
+   <div><h3>Administrateurs</h3><p>Utilisateurs, livres, catégories, validation des publications, modération et abonnements.</p></div>
+  </div>
+  <div class="cta">
+   <p><b>Vous êtes auteur ou chercheur ?</b> Créez votre compte, soumettez vos ouvrages et suivez leurs consultations. Chaque ouvrage est vérifié avant publication.</p>
+   <button class="btn" id="authorCta" type="button">Espace auteur</button>
+  </div>
+ </div>
+</section>
+
+<section class="alt" id="faq">
+ <div class="wrap">
+  <h2>Questions fréquentes</h2>
+  <details><summary>Est-ce vraiment gratuit ?</summary><p>Oui. Le compte gratuit donne accès aux livres gratuits, à la recherche, à la lecture en ligne, aux favoris et à l’historique. Premium ajoute des contenus réservés aux abonnés.</p></details>
+  <details><summary>Puis-je télécharger les livres ?</summary><p>Seulement ceux dont la distribution est autorisée. Le bouton Télécharger apparaît alors sur la fiche de l’ouvrage.</p></details>
+  <details><summary>Comment payer Premium ?</summary><p>Par carte bancaire, M-Pesa, mobile money ou virement, selon votre pays et la devise choisie. Le paiement est sécurisé et votre abonnement ne se renouvelle pas automatiquement.</p></details>
+  <details><summary>Le site fonctionne-t-il sur téléphone ?</summary><p>Oui. Il s’adapte aux téléphones Android et iPhone, aux tablettes et aux ordinateurs.</p></details>
+  <details><summary>Et les droits d’auteur ?</summary><p>Seules des ressources légalement distribuables sont publiées. Un contenu non autorisé est retiré par l’équipe.</p></details>
+ </div>
+</section>
+<section id="apropos">
+ <div class="wrap">
+  <h2>À propos</h2>
+  <p class="lead">SK DIGITAL LIBRARY facilite l’accès au savoir : livres, cours, documents scientifiques et ressources éducatives, pour les élèves, les étudiants, les enseignants, les chercheurs et tous les lecteurs. Nous mettons en valeur les auteurs et la littérature africaine.</p>
+ </div>
+</section>
+</div>
+</main>
+
+<footer>
+ <div class="wrap">
+  <p class="flinks"><a href="#catalogue">Catalogue</a><a href="auteur.html">Espace auteur</a><a href="#faq">Questions</a></p>
+  <p class="social" hidden></p>
+  <p><button class="lnk" id="installBtn" type="button" hidden>Installer l’application sur ce téléphone</button></p>
+  <p class="motto">« Le savoir est une richesse qui grandit lorsqu’on le partage. »</p>
+  <p>Droits d’auteur respectés. Données personnelles protégées.<br>Projet conçu et développé progressivement par SK DIGITAL LIBRARY.</p>
+ </div>
+</footer>
+
+<nav class="tabs-m" id="tabs" aria-label="Navigation principale">
+ <button type="button" data-view="discover"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg><span>Découvrir</span></button>
+ <button type="button" data-view="library"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6C10 4.5 7 4 4 4v14c3 0 6 .5 8 2 2-1.5 5-2 8-2V4c-3 0-6 .5-8 2zM12 6v14"/></svg><span>Ma bibliothèque</span></button>
+ <button type="button" data-view="favs"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg><span>Favoris</span></button>
+ <button type="button" id="setBtn"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9 7 7M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/></svg><span>Réglages</span></button>
+</nav>
+
+<div class="scrim" id="scrim" hidden></div>
+<aside class="drawer" id="drawer" hidden aria-label="Menu">
+ <a class="brand" href="./"><svg class="mark" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="9" fill="#0a1f52"/><path d="M20 12c-3-2-7-2.5-10-2.5v17c3 0 7 .5 10 2.5 3-2 7-2.5 10-2.5v-17c-3 0-7 .5-10 2.5zM20 12v17" fill="none" stroke="#e3b441" stroke-width="2.2" stroke-linejoin="round"/></svg><span class="bn"><b>SK DIGITAL LIBRARY</b></span></a>
+ <a href="#catalogue">Découvrir</a>
+ <a href="#offres" data-go="premium">Passer à Premium</a>
+ <a href="auteur.html">Espace auteur</a>
+ <a href="#faq">Questions fréquentes</a>
+ <a href="#apropos">À propos</a>
+ <p class="social" hidden></p>
+</aside>
+<div class="pop" id="pop" hidden></div>
+
+<dialog id="dlg" aria-labelledby="dTitle">
+ <div class="dcover" id="dCover"></div>
+ <div class="dbody">
+  <span class="tag" id="dTag"></span>
+  <h3 id="dTitle"></h3>
+  <p class="dmeta" id="dMeta"></p>
+  <p id="dDesc"></p>
+  <p class="note" id="dNote" role="status"></p>
+  <div class="dact"><button class="btn" id="dRead" type="button" hidden>Lire</button><button class="btn" id="dListen" type="button" hidden>Écouter</button><a class="btn" id="dExt" hidden target="_blank" rel="noopener noreferrer">Lire gratuitement (source externe)</a><button class="btn alt" id="dFav" type="button" hidden>☆ Ajouter aux favoris</button><button class="btn alt" id="dClose" type="button">Fermer</button></div>
+  <div class="share" id="dShare"></div>
+  <div class="rev" id="revBox" hidden>
+   <h4>Avis des lecteurs <span class="stars" id="revSum"></span></h4>
+   <div id="revList"></div>
+   <form id="revForm" class="aform" hidden>
+    <label>Votre note<select id="revRate"><option value="5">5 sur 5</option><option value="4">4 sur 5</option><option value="3">3 sur 5</option><option value="2">2 sur 5</option><option value="1">1 sur 5</option></select></label>
+    <label>Votre avis<textarea id="revText" rows="3" maxlength="1000" required></textarea></label>
+    <p class="note" id="revMsg" role="status"></p>
+    <div class="dact"><button class="btn" id="revSend" type="submit">Publier mon avis</button><button class="btn alt" id="revDel" type="button" hidden>Supprimer mon avis</button></div>
+   </form>
+   <p class="note" id="revLogin" hidden>Connectez-vous pour donner votre avis.</p>
+  </div>
+  <div class="dact"><button class="btn" id="dRead" type="button" hidden>Lire</button><button class="btn" id="dListen" type="button" hidden>Écouter</button><button class="btn alt" id="dFav" type="button" hidden>☆ Ajouter aux favoris</button><button class="btn alt" id="dClose">Fermer</button></div>
+ 
+ </div>
+</dialog>
+
+<dialog id="authDlg" aria-labelledby="aTitle">
+ <div class="dbody">
+  <h3 id="aTitle">Connexion</h3>
+  <form id="authForm" class="aform">
+   <label id="nameRow" hidden>Nom affiché<input id="aName" autocomplete="name"></label>
+   <label>E-mail<input id="aMail" type="email" required autocomplete="email"></label>
+   <label>Mot de passe (8 caractères minimum)<input id="aPass" type="password" required minlength="8" autocomplete="current-password"></label>
+   <p class="note" id="aMsg" role="status"></p>
+   <div class="dact"><button class="btn" id="aGo" type="submit">Se connecter</button><button class="btn alt" id="aSwitch" type="button">Créer un compte</button></div>
+   <div class="dact"><button class="btn alt" id="aClose" type="button">Fermer</button></div>
+  </form>
+  <div id="acct" class="aform" hidden>
+   <label>Nom affiché<input id="pName" autocomplete="name"></label>
+   <p class="note" id="pMail"></p>
+   <p>Offre : <b id="pPlan">Gratuit</b></p>
+   <h3 class="sub">Récemment consultés</h3>
+   <ul id="hist"></ul>
+   <div class="dact"><button class="btn" id="pBuy" type="button">Passer à Premium ou prolonger</button></div>
+   <div class="dact"><button class="btn" id="pSave" type="button">Enregistrer</button><button class="btn alt" id="pOut" type="button">Se déconnecter</button></div>
+   <div class="dact"><button class="btn alt" id="pClose" type="button">Fermer</button></div>
+  </div>
+ </div>
+</dialog>
+
+<dialog id="rdDlg" class="reader" aria-labelledby="rTitle">
+ <div class="rbar"><h3 id="rTitle"></h3><button class="btn alt" id="rClose" type="button">Fermer</button></div>
+ <div id="pdfBox">
+  <div class="rtools">
+   <button class="btn alt" id="rPrev" type="button" aria-label="Page précédente">‹</button>
+   <span id="rPos" aria-live="polite"></span>
+   <button class="btn alt" id="rNext" type="button" aria-label="Page suivante">›</button>
+   <button class="btn alt" id="rZm" type="button" aria-label="Réduire">−</button>
+   <button class="btn alt" id="rZp" type="button" aria-label="Agrandir">+</button>
+   <button class="btn alt" id="rBm" type="button">Marquer cette page</button>
+   <select id="rBmSel" aria-label="Marque-pages"></select>
+  </div>
+  <div class="rpage" id="rPage"><canvas id="rCanvas"></canvas></div>
+ </div>
+ <div id="audBox" hidden><audio id="aud" controls preload="none"></audio></div>
+ <p class="note" id="rMsg" role="status"></p>
+ <div class="rfoot"><button class="btn" id="rDl" type="button" hidden>Télécharger</button></div>
+</dialog>
+
+<dialog id="payDlg" aria-labelledby="payTitle">
+ <div class="dbody">
+  <h3 id="payTitle">Passer à Premium</h3>
+  <p class="note" id="payNote" role="status"></p>
+  <form id="payForm" class="aform">
+   <label>Devise<select id="payCur"></select></label>
+   <label>Durée<select id="payPlan"></select></label>
+   <p class="note">Carte bancaire, M-Pesa, mobile money ou virement : les moyens proposés dépendent de la devise et de votre pays. Paiement sécurisé par Flutterwave.</p>
+   <div class="dact"><button class="btn" id="payGo" type="submit" disabled>Payer</button><button class="btn alt" id="payClose" type="button">Fermer</button></div>
+  </form>
+ </div>
+</dialog>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script src="js/config.js"></script>
+<script src="js/app.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/reader.js"></script>
+<script src="js/premium.js"></script>
+<script src="js/reviews.js"></script>
+</body>
+</html>
