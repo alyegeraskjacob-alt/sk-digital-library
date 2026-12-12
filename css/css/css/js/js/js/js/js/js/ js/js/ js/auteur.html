@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Espace auteur – SK DIGITAL LIBRARY</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700&family=Manrope:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+<div class="wrap">
+ <header class="top admbar">
+  <a class="logo" href="index.html">SK <b>DIGITAL</b> LIBRARY</a>
+  <div class="who"><a href="index.html">Retour au site</a><span id="me"></span><button class="btn alt" id="out" type="button" hidden>Déconnexion</button></div>
+ </header>
+
+ <div id="gate" class="pad">
+  <h1>Espace auteur</h1>
+  <p class="lead">Présentez vos ouvrages aux lecteurs. Chaque ouvrage est vérifié avant publication.</p>
+  <form id="loginForm" class="aform" style="max-width:380px">
+   <label>E-mail<input id="lMail" type="email" required autocomplete="email"></label>
+   <label>Mot de passe<input id="lPass" type="password" required autocomplete="current-password"></label>
+   <p class="note" id="gMsg" role="status"></p>
+   <div class="dact"><button class="btn" type="submit">Se connecter</button></div>
+   <p class="note">Pas encore de compte ? Créez-le depuis la page d’accueil, puis revenez ici.</p>
+  </form>
+ </div>
+
+ <div id="become" class="pad" hidden>
+  <h1>Devenir auteur</h1>
+  <p class="lead">Avec un profil auteur, vous soumettez vos ouvrages et suivez leurs consultations. Vos textes restent à vous : nous vérifions chaque soumission avant de la publier.</p>
+  <button class="btn" id="becomeBtn" type="button">Devenir auteur</button>
+  <p class="note" id="bMsg" role="status"></p>
+ </div>
+
+ <div id="app" class="pad" hidden>
+  <div class="bar">
+   <h1 style="flex:1;font-size:1.8rem">Mes ouvrages</h1>
+   <button class="btn" id="addBtn" type="button">Soumettre un ouvrage</button>
+  </div>
+  <div id="list"></div>
+ </div>
+</div>
+
+<p id="toast" class="toast" role="status"></p>
+
+<dialog id="dlg" class="adm-dlg" aria-labelledby="dTitle">
+ <div class="dbody">
+  <h3 id="dTitle">Soumettre un ouvrage</h3>
+  <form id="form" class="aform">
+   <label>Titre<input id="fTitle" required></label>
+   <label>Nom d’auteur affiché<input id="fAuthor" required></label>
+   <label>Description<textarea id="fDesc" rows="3"></textarea></label>
+   <label>Catégorie<select id="fCat"></select></label>
+   <label>Image de couverture (facultatif)<input type="file" id="fCover" accept="image/*"></label>
+   <label>Fichier PDF<input type="file" id="fPdf" accept="application/pdf"></label>
+   <label>Fichier audio<input type="file" id="fAud" accept="audio/*"></label>
+   <label class="chk"><input type="checkbox" id="fRights" required> Je certifie détenir les droits de diffusion de cet ouvrage ou avoir l’autorisation de l’auteur, et j’accepte qu’il soit vérifié avant publication.</label>
+   <p class="note" id="fInfo"></p>
+   <div class="dact"><button class="btn" id="fSave" type="submit">Envoyer pour validation</button><button class="btn alt" id="fCancel" type="button">Annuler</button></div>
+  </form>
+ </div>
+</dialog>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script src="js/config.js"></script>
+<script src="js/author.js"></script>
+</body>
+</html>
