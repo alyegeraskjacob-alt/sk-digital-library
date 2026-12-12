@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Administration – SK DIGITAL LIBRARY</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700&family=Manrope:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+<div class="wrap">
+ <header class="top admbar">
+  <a class="logo" href="admin.html">SK <b>DIGITAL</b> ADMIN</a>
+  <div class="who"><a href="index.html">Voir le site</a><span id="me"></span><button class="btn alt" id="out" type="button" hidden>Déconnexion</button></div>
+ </header>
+
+ <div id="gate" class="pad">
+  <h1>Administration</h1>
+  <p class="lead">Réservé aux administrateurs.</p>
+  <form id="loginForm" class="aform" style="max-width:380px">
+   <label>E-mail<input id="lMail" type="email" required autocomplete="email"></label>
+   <label>Mot de passe<input id="lPass" type="password" required autocomplete="current-password"></label>
+   <p class="note" id="gMsg" role="status"></p>
+   <div class="dact"><button class="btn" type="submit">Se connecter</button></div>
+  </form>
+ </div>
+
+ <div id="app" class="pad" hidden>
+  <div class="tabs" role="tablist" aria-label="Sections">
+   <button type="button" role="tab" data-tab="stats">Tableau de bord</button>
+   <button type="button" role="tab" data-tab="books">Ouvrages</button>
+   <button type="button" role="tab" data-tab="cats">Catégories</button>
+   <button type="button" role="tab" data-tab="users">Utilisateurs</button>
+   <button type="button" role="tab" data-tab="revs">Avis</button>
+  </div>
+
+  <div id="t-stats"></div>
+
+  <div id="t-books" hidden>
+   <div class="bar">
+    <label class="sel">Statut
+     <select id="bFilter"><option value="">Tous</option><option value="pending">En attente</option><option value="published">Publiés</option><option value="rejected">Rejetés</option></select>
+    </label>
+    <button class="btn" id="bAdd" type="button">Ajouter un ouvrage</button>
+   </div>
+   <div id="bList"></div>
+  </div>
+
+  <div id="t-cats" hidden>
+   <form class="bar" id="catForm"><input id="cName" class="inp" placeholder="Nouvelle catégorie" required aria-label="Nom de la catégorie"><button class="btn" type="submit">Ajouter</button></form>
+   <div id="cList"></div>
+  </div>
+
+  <div id="t-revs" hidden>
+   <div class="bar"><label class="sel">Afficher
+    <select id="rvFilter"><option value="flag">Signalés</option><option value="">Tous</option><option value="hidden">Masqués</option></select>
+   </label></div>
+   <div id="rvList"></div>
+  </div>
+
+  <div id="t-users" hidden>
+   <div class="bar"><input id="uSearch" class="inp" type="search" placeholder="Rechercher par nom ou e-mail" aria-label="Rechercher un utilisateur"></div>
+   <div id="uList"></div>
+  </div>
+ </div>
+</div>
+
+<p id="toast" class="toast" role="status"></p>
+
+<dialog id="bkDlg" class="adm-dlg" aria-labelledby="bkTitle">
+ <div class="dbody">
+  <h3 id="bkTitle">Ouvrage</h3>
+  <form id="bkForm" class="aform">
+   <label>Titre<input id="fTitle" required></label>
+   <label>Auteur<input id="fAuthor" required></label>
+   <label>Description<textarea id="fDesc" rows="3"></textarea></label>
+   <label>Catégorie<select id="fCat"></select></label>
+   <label>Statut<select id="fStatus"><option value="pending">En attente</option><option value="published">Publié</option><option value="rejected">Rejeté</option></select></label>
+   <label class="chk"><input type="checkbox" id="fPrem"> Réservé aux abonnés Premium</label>
+   <label class="chk"><input type="checkbox" id="fDl"> Téléchargement autorisé</label>
+   <label>Couleur de couverture<input type="color" id="fCol" value="#123a8f"></label>
+   <label>Lien externe légal (facultatif, https)<input type="url" id="fUrl" placeholder="https://…"></label>
+   <label>Image de couverture<input type="file" id="fCover" accept="image/*"></label>
+   <label>Fichier PDF<input type="file" id="fPdf" accept="application/pdf"></label>
+   <label>Fichier audio<input type="file" id="fAud" accept="audio/*"></label>
+   <p class="note" id="fInfo"></p>
+   <div class="dact"><button class="btn" id="fSave" type="submit">Enregistrer</button><button class="btn alt" id="fCancel" type="button">Annuler</button></div>
+  </form>
+ </div>
+</dialog>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script src="js/config.js"></script>
+<script src="js/admin.js"></script>
+</body>
+</html>
